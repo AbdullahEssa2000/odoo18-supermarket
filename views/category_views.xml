@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_supermarket_category_list" model="ir.ui.view">
+        <field name="name">supermarket.category.list</field>
+        <field name="model">supermarket.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_supermarket_category_form" model="ir.ui.view">
+        <field name="name">supermarket.category.form</field>
+        <field name="model">supermarket.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_supermarket_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">supermarket.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_supermarket_category"
+        name="Categories"
+        parent="menu_supermarket_root"
+        action="action_supermarket_category"
+        sequence="10"
+    />
+</odoo>
