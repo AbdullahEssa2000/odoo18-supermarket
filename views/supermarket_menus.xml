@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- PRODUCTS -->
+    <menuitem id="sm_products"
+        name="Products"
+        parent="menu_supermarket_root"
+        sequence="1"/>
+
+    <menuitem id="sm_product_all"
+        name="Products"
+        parent="sm_products"
+        action="product.product_template_action"
+        sequence="1"/>
+
+    <menuitem id="sm_product_categories"
+        name="Product Categories"
+        parent="sm_products"
+        action="product.product_category_action_form"
+        sequence="2"/>
+
+    <menuitem id="sm_pos_categories"
+        name="POS Categories"
+        parent="sm_products"
+        action="point_of_sale.product_pos_category_action"
+        sequence="3"/>
+
+
+    <!-- POINT OF SALE -->
+    <menuitem id="sm_pos"
+        name="Point of Sale"
+        parent="menu_supermarket_root"
+        sequence="2"
+        groups="point_of_sale.group_pos_user,point_of_sale.group_pos_manager"/>
+
+    <menuitem id="sm_pos_dashboard"
+        name="Open POS"
+        parent="sm_pos"
+        action="point_of_sale.action_pos_config_kanban"
+        sequence="1"/>
+
+    <menuitem id="sm_pos_orders"
+        name="Orders"
+        parent="sm_pos"
+        action="point_of_sale.action_pos_pos_form"
+        sequence="2"/>
+
+    <menuitem id="sm_pos_payments"
+        name="Payments"
+        parent="sm_pos"
+        action="account.action_account_payments"
+        sequence="3"/>
+
+
+    <!-- SALES -->
+    <menuitem id="sm_sales"
+        name="Sales"
+        parent="menu_supermarket_root"
+        sequence="3"/>
+
+    <menuitem id="sm_customers"
+        name="Customers"
+        parent="sm_sales"
+        action="account.res_partner_action_customer"
+        sequence="1"/>
+
+    <menuitem id="sm_customer_invoices"
+        name="Customer Invoices"
+        parent="sm_sales"
+        action="account.action_move_out_invoice"
+        sequence="2"/>
+
+    <menuitem id="sm_customer_refunds"
+        name="Customer Refunds"
+        parent="sm_sales"
+        action="account.action_move_out_refund_type"
+        sequence="3"/>
+
+
+    <!-- PURCHASES -->
+    <menuitem id="sm_purchases"
+        name="Purchases"
+        parent="menu_supermarket_root"
+        sequence="4"/>
+
+    <menuitem id="sm_purchase_quotations"
+        name="Purchase Quotations"
+        parent="sm_purchases"
+        action="purchase.purchase_rfq"
+        sequence="1"/>
+
+    <menuitem id="sm_purchase_orders"
+        name="Purchase Orders"
+        parent="sm_purchases"
+        action="purchase.purchase_form_action"
+        sequence="2"/>
+
+    <menuitem id="sm_vendors"
+        name="Vendors"
+        parent="sm_purchases"
+        action="account.res_partner_action_supplier"
+        sequence="3"/>
+
+    <menuitem id="sm_vendor_bills"
+        name="Vendor Bills"
+        parent="sm_purchases"
+        action="account.action_move_in_invoice"
+        sequence="4"/>
+
+    <menuitem id="sm_vendor_refunds"
+        name="Vendor Refunds"
+        parent="sm_purchases"
+        action="account.action_move_in_refund_type"
+        sequence="5"/>
+
+    <menuitem id="sm_vendor_payments"
+        name="Vendor Payments"
+        parent="sm_purchases"
+        action="account.action_account_payments_payable"
+        sequence="6"/>
+
+
+    <!-- INVENTORY -->
+    <menuitem id="sm_inventory"
+        name="Inventory"
+        parent="menu_supermarket_root"
+        sequence="5"/>
+
+    <menuitem id="sm_receipts"
+        name="Receipts"
+        parent="sm_inventory"
+        action="stock.method_action_picking_tree_incoming"
+        sequence="1"/>
+
+    <menuitem id="sm_deliveries"
+        name="Deliveries"
+        parent="sm_inventory"
+        action="stock.method_action_picking_tree_outgoing"
+        sequence="2"/>
+
+    <menuitem id="sm_internal_transfers"
+        name="Internal Transfers"
+        parent="sm_inventory"
+        action="stock.method_action_picking_tree_internal"
+        sequence="3"/>
+
+    <menuitem id="sm_replenishment"
+        name="Replenishment"
+        parent="sm_inventory"
+        action="stock.action_replenishment"
+        sequence="4"
+        groups="stock.group_stock_manager"/>
+
+    <menuitem id="sm_inventory_adjustments"
+        name="Inventory Adjustments"
+        parent="sm_inventory"
+        action="stock.action_view_inventory_tree"
+        sequence="5"/>
+
+    <menuitem id="sm_locations"
+        name="Locations"
+        parent="sm_inventory"
+        action="stock.action_location_form"
+        sequence="6"/>
+
+    <menuitem id="sm_lots"
+        name="Lots / Expiration Dates"
+        parent="sm_inventory"
+        action="stock.action_production_lot_form"
+        sequence="7"/>
+
+
+    <!-- EXPENSES -->
+    <menuitem id="sm_expenses"
+        name="Expenses"
+        parent="menu_supermarket_root"
+        sequence="6"
+        action="hr_expense.hr_expense_actions_my_all"/>
+
+
+    <!-- REPORTS -->
+    <menuitem id="sm_reports"
+        name="Reports"
+        parent="menu_supermarket_root"
+        sequence="7"/>
+
+    <menuitem id="sm_pos_reports"
+        name="POS Orders"
+        parent="sm_reports"
+        action="point_of_sale.action_report_pos_order_all"
+        sequence="1"/>
+
+    <menuitem id="sm_sales_details"
+        name="Sales Details"
+        parent="sm_reports"
+        action="point_of_sale.action_report_pos_details"
+        sequence="2"/>
+
+    <menuitem id="sm_daily_sales"
+        name="Daily Sales"
+        parent="sm_reports"
+        action="point_of_sale.action_report_pos_daily_sales_reports"
+        sequence="3"/>
+
+    <menuitem id="sm_inventory_analysis"
+        name="Inventory Moves Analysis"
+        parent="sm_reports"
+        action="stock.stock_move_action"
+        sequence="4"/>
+
+    <menuitem id="sm_invoice_analysis"
+        name="Invoice Analysis"
+        parent="sm_reports"
+        action="account.action_account_invoice_report_all"
+        sequence="5"/>
+
+</odoo>

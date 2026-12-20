@@ -14,17 +14,22 @@
     'author': 'Abdullah Essa',
 
     'depends': [
-        'base',
-        'point_of_sale',
-        'stock',
-    ],
+    'base',
+    'product',
+    'point_of_sale',
+    'stock',
+    'purchase',
+    'account',
+    'hr_expense',
+],
 
     'data': [
-        'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
-        'views/category_views.xml'
-    ],
+    'security/ir.model.access.csv',
+    'views/views.xml',
+    'views/templates.xml',
+    'views/category_views.xml',
+    'views/supermarket_menus.xml',
+],
 
     'installable': True,
     'application': True,

@@ -1,4 +1,4 @@
-## -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 
 from odoo import models, fields
 
@@ -14,6 +14,7 @@ class SupermarketCategory(models.Model):
     )
 
     active = fields.Boolean(
+        string='Active',
         default=True
     )
 
